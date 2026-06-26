@@ -3,8 +3,8 @@ window.TRUST_RADAR_DATA = {
   stats: [
     { label: "已收录渠道", value: "12", delta: "4 个待补充" },
     { label: "模型别名", value: "86", delta: "34 个已复核" },
-    { label: "评测探针", value: "420", delta: "动态题库" },
-    { label: "风险提醒", value: "7", delta: "需要复测" }
+    { label: "测试探针", value: "420", delta: "动态题库" },
+    { label: "复测提醒", value: "7", delta: "需要复核" }
   ],
   models: [
     {
@@ -19,7 +19,7 @@ window.TRUST_RADAR_DATA = {
       latency: "2.8s",
       cost: "$$$$",
       channels: 6,
-      risk: "低风险"
+      risk: "接近基准"
     },
     {
       name: "Claude 最新 Sonnet",
@@ -33,7 +33,7 @@ window.TRUST_RADAR_DATA = {
       latency: "3.1s",
       cost: "$$$",
       channels: 5,
-      risk: "低风险"
+      risk: "接近基准"
     },
     {
       name: "Gemini 最新 Flash",
@@ -127,7 +127,7 @@ window.TRUST_RADAR_DATA = {
       stability: 85,
       price: "多套餐",
       models: 500,
-      flags: ["500+ 模型", "60+ 供应商", "需要审计"]
+      flags: ["500+ 模型", "60+ 供应商", "待复核"]
     },
     {
       name: "GeekAI",
@@ -163,7 +163,7 @@ window.TRUST_RADAR_DATA = {
       stability: 80,
       price: "多套餐",
       models: 80,
-      flags: ["路由服务", "需要审计"]
+      flags: ["路由服务", "待复核"]
     },
     {
       name: "APIYI",
@@ -175,7 +175,7 @@ window.TRUST_RADAR_DATA = {
       stability: 73,
       price: "折扣价",
       models: 60,
-      flags: ["优先评测", "身份风险"]
+      flags: ["优先测试", "一致性待复核"]
     }
   ],
   comparisons: [
@@ -368,7 +368,7 @@ window.TRUST_RADAR_DATA = {
   probes: [
     { name: "推理行为指纹", status: "通过", score: 91, note: "推理结构和错误类型接近官方基准" },
     { name: "中文知识压力测试", status: "观察", score: 76, note: "成语、中文语境和政策边界题存在波动" },
-    { name: "上下文长度探针", status: "风险", score: 68, note: "标称 128k，稳定表现更接近 64k" },
+    { name: "上下文长度探针", status: "差异较大", score: 68, note: "标称 128k，稳定表现更接近 64k" },
     { name: "工具调用格式", status: "通过", score: 88, note: "JSON schema 处理较稳定" },
     { name: "延迟分布", status: "观察", score: 74, note: "高峰期 p95 延迟约为基准两倍" }
   ],

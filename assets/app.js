@@ -2,8 +2,8 @@ const data = window.TRUST_RADAR_DATA;
 
 const riskClass = (risk) => {
   const normalized = String(risk).toLowerCase();
-  if (normalized.includes("高") || normalized.includes("风险") || normalized.includes("high")) return "high";
-  if (normalized.includes("观察") || normalized.includes("medium") || normalized.includes("watch")) return "medium";
+  if (normalized.includes("差异较大") || normalized.includes("high")) return "high";
+  if (normalized.includes("建议") || normalized.includes("观察") || normalized.includes("medium") || normalized.includes("watch")) return "medium";
   return "low";
 };
 
@@ -14,7 +14,7 @@ const money = (value) => `¥${Number(value).toFixed(value >= 1 ? 2 : 3)}`;
 const modelNames = [...new Set(data.comparisons.map((item) => item.model))];
 
 const channelVerdict = (item) => {
-  if (item.identity < 75 || item.context < 80 || item.priceTrust < 65) return ["高风险", "high"];
+  if (item.identity < 75 || item.context < 80 || item.priceTrust < 65) return ["差异较大", "high"];
   if (item.identity < 90 || item.context < 92 || item.priceTrust < 80) return ["建议复测", "medium"];
   return ["接近基准", "low"];
 };
@@ -37,6 +37,9 @@ const fillModelSelect = (selector) => {
   const element = document.querySelector(selector);
   element.innerHTML = modelNames.map((model) => `<option value="${model}">${model}</option>`).join("");
 };
+
+const officialRowFor = (rows) =>
+  rows.find((item) => item.channel.toLowerCase().includes("official") || item.channel.includes("官方")) || rows[0];
 
 document.querySelector("#updatedAt").textContent = data.updatedAt;
 
@@ -93,6 +96,7 @@ document.querySelector("#channelCards").innerHTML = data.channels
   )
   .join("");
 
+fillModelSelect("#heroModelSelect");
 fillModelSelect("#modelPriceSelect");
 fillModelSelect("#modelCompareSelect");
 
@@ -110,7 +114,7 @@ const renderPricing = (modelName) => {
     }))
   );
   const sorted = [...packageRows].sort((a, b) => a.outputPrice - b.outputPrice);
-  const official = rows.find((item) => item.channel.toLowerCase().includes("official")) || rows[0];
+  const official = officialRowFor(rows);
   const officialPlan = packagesFor(official)[0];
   const cheapest = sorted[0];
   const mostTrusted = [...packageRows].sort((a, b) => b.priceTrust - a.priceTrust)[0];
@@ -185,14 +189,36 @@ const renderComparison = (modelName) => {
 };
 
 const syncModelViews = (modelName) => {
+  const rows = data.comparisons.filter((item) => item.model === modelName);
+  const packageRows = rows.flatMap((item) =>
+    packagesFor(item).map((plan) => ({
+      ...item,
+      planName: plan.name,
+      billing: plan.billing,
+      inputPrice: plan.inputPrice,
+      outputPrice: plan.outputPrice,
+      priceIndex: plan.priceIndex,
+      priceTrust: plan.priceTrust
+    }))
+  );
+  const cheapest = [...packageRows].sort((a, b) => a.outputPrice - b.outputPrice)[0];
+  const trustedRows = rows.filter((item) => item.identity >= 90 && item.context >= 92 && item.priceTrust >= 80);
+  const trusted = trustedRows[0] || officialRowFor(rows);
+  const retestCount = rows.filter((item) => item.identity < 90 || item.context < 92 || item.priceTrust < 80).length;
+
+  document.querySelector("#heroModelSelect").value = modelName;
   document.querySelector("#modelPriceSelect").value = modelName;
   document.querySelector("#modelCompareSelect").value = modelName;
+  document.querySelector("#heroCheapestPlan").textContent = `${cheapest.channel} · ${cheapest.planName}`;
+  document.querySelector("#heroTrustedChannel").textContent = trusted.channel;
+  document.querySelector("#heroRetestCount").textContent = `${retestCount} 个渠道`;
   renderPricing(modelName);
   renderComparison(modelName);
 };
 
 syncModelViews(modelNames[0]);
 
+document.querySelector("#heroModelSelect").addEventListener("change", (event) => syncModelViews(event.target.value));
 document.querySelector("#modelPriceSelect").addEventListener("change", (event) => syncModelViews(event.target.value));
 document.querySelector("#modelCompareSelect").addEventListener("change", (event) => syncModelViews(event.target.value));
 

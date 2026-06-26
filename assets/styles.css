@@ -35,21 +35,21 @@ select {
 }
 
 .shell {
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
   min-height: 100vh;
 }
 
-.sidebar {
+.site-header {
   position: sticky;
   top: 0;
-  height: 100vh;
-  padding: 24px;
-  background: #101820;
-  color: #f8fafc;
   display: flex;
-  flex-direction: column;
-  gap: 28px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 16px 28px;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  z-index: 20;
 }
 
 .brand {
@@ -69,42 +69,39 @@ select {
   border-radius: 8px;
 }
 
-.brand span,
-.sidebar-card p {
+.brand span {
   display: block;
-  color: #9fb0c1;
+  color: var(--muted);
   margin: 3px 0 0;
   font-size: 13px;
   line-height: 1.5;
 }
 
 .nav {
-  display: grid;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
 .nav a {
-  color: #cbd5e1;
+  color: var(--muted);
   text-decoration: none;
-  padding: 11px 12px;
+  padding: 9px 10px;
   border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .nav a.active,
 .nav a:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.sidebar-card {
-  margin-top: auto;
-  padding: 16px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
+  color: var(--ink);
+  background: var(--panel-soft);
 }
 
 main {
+  width: min(1440px, 100%);
+  margin: 0 auto;
   padding: 28px;
 }
 
@@ -191,6 +188,14 @@ select {
   cursor: pointer;
 }
 
+a.primary-button,
+a.ghost-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 .primary-button {
   background: var(--accent);
   color: #ffffff;
@@ -219,7 +224,7 @@ select {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.75fr);
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.75fr);
   gap: 18px;
 }
 
@@ -244,10 +249,10 @@ select {
 }
 
 .hero-copy {
-  max-width: 680px;
+  max-width: 760px;
 }
 
-.hero-copy h2 {
+.hero-copy h1 {
   font-size: 44px;
   line-height: 1.08;
   margin-bottom: 16px;
@@ -256,6 +261,63 @@ select {
 .hero-copy p {
   font-size: 17px;
   max-width: 620px;
+}
+
+.hero-search {
+  margin-top: 24px;
+  padding: 14px;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.hero-search label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.hero-search-row {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.hero-search-row select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.hero-insights {
+  display: grid;
+  min-width: 260px;
+  gap: 10px;
+}
+
+.insight-card {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-soft);
+}
+
+.insight-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.insight-card strong {
+  display: block;
+  font-size: 17px;
+  overflow-wrap: anywhere;
 }
 
 .hero-meter {
@@ -708,17 +770,14 @@ tr:last-child td {
 }
 
 @media (max-width: 1180px) {
-  .shell {
-    grid-template-columns: 1fr;
-  }
-
-  .sidebar {
+  .site-header {
     position: static;
-    height: auto;
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .nav {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: 100%;
   }
 
   .hero-grid,
@@ -740,7 +799,8 @@ tr:last-child td {
   .split,
   .report-grid,
   .contact-section,
-  .toolbar {
+  .toolbar,
+  .hero-search-row {
     flex-direction: column;
     align-items: stretch;
   }
@@ -749,9 +809,12 @@ tr:last-child td {
   .channel-grid,
   .stats-grid,
   .price-summary,
-  .contact-grid,
-  .nav {
+  .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hero-search-row {
+    display: flex;
   }
 
   .toolbar select {
