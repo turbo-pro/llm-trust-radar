@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ModelTrust Radar - 大模型渠道可信度雷达</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark">MR</div>
+          <div>
+            <strong>ModelTrust Radar</strong>
+            <span>模型可信度雷达</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#overview" class="active">总览</a>
+          <a href="#models">模型榜</a>
+          <a href="#channels">渠道榜</a>
+          <a href="#pricing">价格查询</a>
+          <a href="#compare">一致性对比</a>
+          <a href="#report">审计报告</a>
+          <a href="#contact">联系我们</a>
+        </nav>
+        <div class="sidebar-card">
+          <span class="eyebrow">第一版范围</span>
+          <p>PC 数据终端原型，先用公开信息和模拟评测数据验证产品结构。</p>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">渠道可信度</span>
+            <h1>大模型与中转站可信度评测终端</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" title="导出报告">⇩</button>
+            <button class="primary-button">提交渠道</button>
+          </div>
+        </header>
+
+        <section id="overview" class="hero-grid">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <span class="eyebrow">更新时间 <span id="updatedAt"></span></span>
+              <h2>查询一个模型，在不同渠道和套餐里的真实使用成本。</h2>
+              <p>面向国内用户优先支持中文：同一个模型名，在官方 API、聚合平台和国内中转站上，可能存在套餐价格、上下文、稳定性和身份一致性差异。</p>
+            </div>
+            <div class="hero-meter" aria-label="Trust score meter">
+              <div class="ring">
+                <span>84</span>
+                <small>平均可信度</small>
+              </div>
+              <div class="meter-list">
+                <span>能力一致性 <strong>88%</strong></span>
+                <span>渠道透明度 <strong>76%</strong></span>
+                <span>稳定性 <strong>82%</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="audit-card">
+            <span class="eyebrow">快速检测</span>
+            <h3>检测一个 OpenAI-compatible Endpoint</h3>
+            <label>API Base URL</label>
+            <input value="https://api.example.com/v1" />
+            <label>模型别名</label>
+            <input value="gpt-latest" />
+            <button class="primary-button full">开始模拟检测</button>
+          </div>
+        </section>
+
+        <section class="stats-grid" id="stats"></section>
+
+        <section id="models" class="section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">模型榜单</span>
+              <h2>最新与常用模型首批榜单</h2>
+            </div>
+            <div class="segmented">
+              <button class="active">综合</button>
+              <button>中文</button>
+              <button>代码</button>
+              <button>推理</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>模型</th>
+                  <th>供应商</th>
+                  <th>热度</th>
+                  <th>能力</th>
+                  <th>推理</th>
+                  <th>代码</th>
+                  <th>中文</th>
+                  <th>渠道数</th>
+                  <th>风险</th>
+                </tr>
+              </thead>
+              <tbody id="modelRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="channels" class="section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">渠道可信度</span>
+              <h2>官方 API 与中转/聚合渠道</h2>
+            </div>
+            <button class="ghost-button">申请复测</button>
+          </div>
+          <div class="channel-grid" id="channelCards"></div>
+        </section>
+
+        <section id="pricing" class="section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">模型价格查询</span>
+              <h2>查询同一模型在不同渠道和套餐里的价格</h2>
+            </div>
+            <div class="toolbar">
+              <label for="modelPriceSelect">选择模型</label>
+              <select id="modelPriceSelect"></select>
+            </div>
+          </div>
+          <div class="price-summary" id="priceSummary"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>渠道</th>
+                  <th>套餐</th>
+                  <th>计费方式</th>
+                  <th>输入价</th>
+                  <th>输出价</th>
+                  <th>相对官方</th>
+                  <th>价格可信度</th>
+                  <th>能力</th>
+                  <th>身份一致性</th>
+                  <th>结论</th>
+                </tr>
+              </thead>
+              <tbody id="priceRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="compare" class="section split">
+          <div>
+            <div class="section-heading compact">
+              <div>
+                <span class="eyebrow">同模型跨渠道对比</span>
+                <h2>同一个模型在不同渠道的能力与价格差异</h2>
+              </div>
+              <div class="toolbar">
+                <label for="modelCompareSelect">选择模型</label>
+                <select id="modelCompareSelect"></select>
+              </div>
+            </div>
+            <div class="comparison-list" id="comparisonList"></div>
+          </div>
+          <div class="method-panel">
+            <span class="eyebrow">评分方法</span>
+            <h3>不直接判定“偷换”，只输出风险概率。</h3>
+            <p>通过官方 baseline、动态题库、输出行为、上下文探针、tool-call schema、延迟分布和可用 logprobs 做综合判断。</p>
+            <div class="method-matrix">
+              <span>低风险</span><strong>90-100</strong>
+              <span>观察</span><strong>75-89</strong>
+              <span>高风险</span><strong>&lt;75</strong>
+            </div>
+          </div>
+        </section>
+
+        <section id="report" class="section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">审计报告</span>
+              <h2>示例：ModelGate GPT alias 复核报告</h2>
+            </div>
+            <button class="ghost-button">导出 PDF</button>
+          </div>
+          <div class="report-grid">
+            <div class="risk-panel">
+              <span class="risk-label medium">观察风险</span>
+              <h3>身份一致性 86 / 100</h3>
+              <p>当前样本与官方 baseline 接近，但上下文稳定性和峰值延迟存在偏差。建议扩大样本并在不同时段复测。</p>
+            </div>
+            <div class="probe-list" id="probeList"></div>
+          </div>
+        </section>
+
+        <section id="contact" class="section contact-section">
+          <div>
+            <span class="eyebrow">联系入口</span>
+            <h2>平台收录、数据更正、企业检测与合作</h2>
+            <p>第一版保留联系入口，后续可扩展为复测工单、企业审计报价和渠道认证流程。</p>
+          </div>
+          <div class="contact-grid" id="contactGrid"></div>
+        </section>
+      </main>
+    </div>
+    <script src="data/platforms.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
